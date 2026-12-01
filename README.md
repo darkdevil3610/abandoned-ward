@@ -1,0 +1,54 @@
+# ABANDONED WARD
+
+A single-file, offline-playable first-person horror shooter that runs in any modern browser. You are a body-camera operator searching an abandoned hospital ward for archive documents while infected patients hunt the corridors.
+
+![Gameplay](assets/gameplay.png)
+
+## Play it
+
+**No install, no build, no server.** Open `index.html` in a browser — desktop or phone.
+
+- Desktop: `WASD` move · drag or `←` `→` look · `Space` fire · `R` reload · `E` interact · `F` flashlight · `Shift` sprint · `Esc` pause
+- Phone: left on-screen stick to move, drag anywhere to look, fire/reload/light buttons bottom-right
+
+The whole game — engine, artwork, audio and the three.js runtime — lives inside one 740 KB HTML file with no external requests. It works from a `file://` URL, so it can be dropped on a phone and played with no network at all.
+
+## What's in it
+
+- **Campaign** across three wards (Admissions, Quarantine, Night Protocol) with locked doors, archive documents, medkits and a return-to-entrance objective.
+- **Arena 3 × 3** — offline wave survival: first to 12 points or three minutes.
+- **Arsenal of 14 weapons** — 11 base models (assault rifles, shotgun, revolvers, SMG, pistols, marksman rifles) plus 3 VIP models bought with ◈ credits. Each has its own capacity, reload time, power and handling.
+- **Progression** — XP levels, credits, weapon purchases and four weapon skins persisted in `localStorage`.
+- **Infected AI** — hits are resolved per body zone: a headshot drops one outright, a neck hit starts a bleed-out, and shooting a leg puts it on the floor crawling. Deaths hand off to a physics ragdoll.
+- **Body-cam presentation** — rolling handheld camera, scanlines, timestamp overlay and a working torch.
+- **Settings** — quality presets, bodycam toggle, mouse sensitivity, gunshot volume, FPS readout and movable touch controls.
+
+![Menu and arsenal](assets/menu.png)
+
+## Architecture
+
+The game is a single `index.html` with two classic inline `<script>` blocks and no module loader.
+
+**Renderer.** A 960×600 logical raycasting viewport is the reference: the world is cast at 480 columns with a DDA raycaster, the floor and ceiling are rendered into an `ImageData` buffer, and sprites are depth-sorted against the per-column wall distance. When WebGL is available, a three.js (r149) scene draws the same world — walls, doors, furniture, stairs, fog, torch and enemies rebuilt from the game's own procedural skeleton poses — into an offscreen canvas layered above the 2D one. The 2D canvas then composites the HUD, decals and screen effects over it. If WebGL is missing or the context is lost, the same `render()` call falls through to the original canvas path, so the game never hard-fails on older devices.
+
+**Weapon viewmodel.** The first-person weapon is real geometry, not a sprite: a separate three.js scene with its own camera, drawn after `clearDepth()` so it never clips into walls. Receivers, rails, stocks, handguards, magazines and sights are generated procedurally per weapon profile from a `profiles` table, then batched by material into a handful of draw calls. Hands and forearms are modelled too — palm, knuckles, fingers, thumb and sleeves — and repositioned per frame for recoil, reload, walk sway, breathing and body-cam roll. Spent casings are an instanced mesh with per-casing physics.
+
+**Gameplay.** Everything else — movement, shooting, AI, ragdolls, doors, saves, audio, XP — is plain vanilla JavaScript with no dependencies.
+
+```
+index.html            the entire game
+assets/gameplay.png   preview: in-game view
+assets/menu.png       preview: menu and arsenal
+```
+
+## Runtime requirements
+
+- A browser with Canvas 2D. WebGL is optional (quality improves, but the canvas renderer is fully playable).
+- `localStorage` for saves — the game still runs without it, just without persistence.
+- No network access, fonts, CDNs or analytics.
+
+## Notes
+
+Original work built for this project. Enemy characters, weapons and environments are all procedurally generated from code; the UI is English-only. Sound is synthesised with the Web Audio API at runtime — no audio files are bundled.
+
+If you remix this, the three.js library embedded in the file is MIT-licensed, © three.js authors.
