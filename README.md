@@ -11,11 +11,11 @@ A single-file, offline-playable first-person horror shooter that runs in any mod
 - Desktop: `WASD` move · drag or `←` `→` look · `Space` fire · `R` reload · `E` interact · `F` flashlight · `Shift` sprint · `Esc` pause
 - Phone: left on-screen stick to move, drag anywhere to look, fire/reload/light buttons bottom-right
 
-The whole game — engine, artwork, audio and the three.js runtime — lives inside one 740 KB HTML file with no external requests. It works from a `file://` URL, so it can be dropped on a phone and played with no network at all.
+The whole game — engine, artwork, audio and the three.js runtime — lives inside one 749 KB HTML file with no external requests. It works from a `file://` URL, so it can be dropped on a phone and played with no network at all.
 
 ## What's in it
 
-- **Campaign** across three wards (Admissions, Quarantine, Night Protocol) with locked doors, archive documents, medkits and a return-to-entrance objective.
+- **Campaign** across three wards (Admissions, Quarantine, Night Protocol) with two hospital floors, a usable stairwell, three recovered evidence files, visible open doors, medkits and a return-to-entrance objective.
 - **Arena 3 × 3** — offline wave survival: first to 12 points or three minutes.
 - **Arsenal of 14 weapons** — 11 base models (assault rifles, shotgun, revolvers, SMG, pistols, marksman rifles) plus 3 VIP models bought with ◈ credits. Each has its own capacity, reload time, power and handling.
 - **Progression** — XP levels, credits, weapon purchases and four weapon skins persisted in `localStorage`.
@@ -29,16 +29,17 @@ The whole game — engine, artwork, audio and the three.js runtime — lives ins
 
 The game is a single `index.html` with two classic inline `<script>` blocks and no module loader.
 
-**Renderer.** A 960×600 logical raycasting viewport is the reference: the world is cast at 480 columns with a DDA raycaster, the floor and ceiling are rendered into an `ImageData` buffer, and sprites are depth-sorted against the per-column wall distance. When WebGL is available, a three.js (r149) scene draws the same world — walls, doors, furniture, stairs, fog, torch and enemies rebuilt from the game's own procedural skeleton poses — into an offscreen canvas layered above the 2D one. The 2D canvas then composites the HUD, decals and screen effects over it. If WebGL is missing or the context is lost, the same `render()` call falls through to the original canvas path, so the game never hard-fails on older devices.
+**Renderer.** A 960×600 logical raycasting viewport is the reference: the world is cast at 480 columns with a DDA raycaster, the floor and ceiling are rendered into an `ImageData` buffer, and sprites are depth-sorted against the per-column wall distance. When WebGL is available, a three.js (r149) scene draws the same world — walls, framed doors with visible swung-open leaves, furniture, stairs, fog, torch and enemies rebuilt from the game's own procedural skeleton poses — into an offscreen canvas layered above the 2D one. The 2D canvas then composites the HUD, decals and screen effects over it. If WebGL is missing or the context is lost, the same `render()` call falls through to the original canvas path, with depth-correct open doors, so the game never hard-fails on older devices.
 
 **Weapon viewmodel.** The first-person weapon is real geometry, not a sprite: a separate three.js scene with its own camera, drawn after `clearDepth()` so it never clips into walls. Receivers, rails, stocks, handguards, magazines and sights are generated procedurally per weapon profile from a `profiles` table, then batched by material into a handful of draw calls. Hands and forearms are modelled too — palm, knuckles, fingers, thumb and sleeves — and repositioned per frame for recoil, reload, walk sway, breathing and body-cam roll. Spent casings are an instanced mesh with per-casing physics.
 
 **Gameplay.** Everything else — movement, shooting, AI, ragdolls, doors, saves, audio, XP — is plain vanilla JavaScript with no dependencies.
 
 ```
-index.html            the entire game
-assets/gameplay.png   preview: in-game view
-assets/menu.png       preview: menu and arsenal
+index.html                     the entire game, ready for GitHub Pages
+ABANDONED-WARD-Mobile-v9.html  identical standalone download
+assets/gameplay.png            preview: in-game view
+assets/menu.png                 preview: menu and arsenal
 ```
 
 ## Runtime requirements
