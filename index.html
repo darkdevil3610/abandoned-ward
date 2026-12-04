@@ -325,7 +325,7 @@ function blockedProp(x,y){return activeFittings().some(o=>Math.abs(x-o.x)<.45&&M
 function solid(x,y){let c=cell(x,y);return c==='1'||c==='D'||blockedProp(x,y)}
 function move(obj,dx,dy){let r=.19;if(!solid(obj.x+dx+r,obj.y)&&!solid(obj.x+dx-r,obj.y)&&!solid(obj.x+dx,obj.y+r)&&!solid(obj.x+dx,obj.y-r))obj.x+=dx;if(!solid(obj.x,obj.y+dy+r)&&!solid(obj.x,obj.y+dy-r)&&!solid(obj.x+r,obj.y+dy)&&!solid(obj.x-r,obj.y+dy))obj.y+=dy}
 function clearLine(x1,y1,x2,y2){let d=Math.hypot(x2-x1,y2-y1),n=Math.ceil(d*8);for(let i=1;i<n;i++)if(solid(x1+(x2-x1)*i/n,y1+(y2-y1)*i/n))return false;return true}
-function target(){if(mode==='arena')return null;let best=null,dist=1.45;for(let i of items){if(i.f!==player.f)continue;let d=Math.hypot(i.x-player.x,i.y-player.y);if(d<dist&&clearLine(player.x,player.y,i.x,i.y)){dist=d;best={type:'item',obj:i}}}let x=Math.floor(player.x+Math.cos(player.a)*.85),y=Math.floor(player.y+Math.sin(player.a)*.85),c=cell(x,y);if(c==='D'||c==='O')best={type:'door',x,y,c};if(cell(player.x,player.y)==='S'||cell(player.x+Math.cos(player.a)*.7,player.y+Math.sin(player.a)*.7)==='S')best={type:'stairs'};return best}
+function target(){if(mode==='arena')return null;let best=null,dist=1.45;for(let i of items){if(i.f!==player.f)continue;let d=Math.hypot(i.x-player.x,i.y-player.y);if(d<dist&&clearLine(player.x,player.y,i.x,i.y)){dist=d;best={type:'item',obj:i}}}let x=Math.floor(player.x+Math.cos(player.a)*.85),y=Math.floor(player.y+Math.sin(player.a)*.85),c=cell(x,y);if(c==='D'||c==='O'){let d=Math.hypot(x+.5-player.x,y+.5-player.y);if(d<dist){dist=d;best={type:'door',x,y,c}}}let sx=player.x+Math.cos(player.a)*.7,sy=player.y+Math.sin(player.a)*.7;if(cell(player.x,player.y)==='S'||cell(sx,sy)==='S'){let d=Math.hypot(24.5-player.x,17.5-player.y);if(d<dist)best={type:'stairs'}}return best}
 function interact(){let t=target();if(!t)return;if(t.type==='door'){if(t.c==='O'&&doorOccupied(t)){say('Doorway blocked.',1.3);return}nav=null;maps[player.f][t.y][t.x]=t.c==='D'?'O':'D';tone(110,.35,'sawtooth',.025,65);say(t.c==='D'?'Door opened':'Door closed',1);queueCampaignSave()}else if(t.type==='stairs'){let up=player.f===0;player.f=1-player.f;player.x=24.5;player.y=17.5;player.a=Math.PI;say(up?(storyFlags&1?'FLOOR 2 / ARCHIVE WING — The recorder hiss leads northwest.':'FLOOR 2 / ARCHIVE WING'):(storyFlags&2?'FLOOR 1 / ADMISSIONS — Security is northeast.':'FLOOR 1 / ADMISSIONS'),4);tone(80,.3,'triangle',.03);save()}else{let i=t.obj;if(i.type==='ammo'){let n=Math.max(6,currentGun().cap);player.reserve+=n;say('Ammunition +'+n)}if(i.type==='med'){if(player.hp>=100){say('Health full. Medkit left in place.');return}let n=Math.min(40,100-player.hp);player.hp+=n;say('Health +'+n)}if(i.type==='doc'){let id=Number.isInteger(i.doc)?i.doc:1;storyFlags|=1<<id;found=storyFlags===7;showDocument(id)}items.splice(items.indexOf(i),1);tone(500,.12,'sine',.025);save()}}
 const arsenal=[['ak','AK','Assault rifle',30,1.7,1,.14,'ak'],['m4','M4','Assault rifle',30,1.52,1,.13,'carbine'],['revolver','Revolver','Heavy pistol',6,1.85,2,.33,'revolver'],['pump','Shotgun','Pump-action',7,2.15,3,.46,'pump'],['smg','SMG-9','Compact SMG',24,1.35,1,.11,'smg'],['pistol','P-12','Pistol',12,1.26,1,.19,'pistol'],['scout','Scout','Rifle',8,1.76,2,.37,'scout'],['bull','BR-16','Bullpup',25,1.62,1,.15,'bull'],['double','Double-barrel','Shotgun',2,1.65,3,.43,'double'],['drum','Vector-D','Drum SMG',36,2.02,1,.16,'drum'],['marksman','M-20','Marksman rifle',10,1.75,2,.29,'marksman']].map(([id,name,kind,cap,reload,power,cool,shape])=>({id,name,kind,cap,reload,power,cool,shape}));let selected='ak',recoil=0,flashShot=0;
 const getGun=id=>arsenal.find(w=>w.id===id)||arsenal[0];const currentGun=()=>getGun(player.gun);
@@ -649,20 +649,20 @@ function glWorld(o){
       }
     }else if(c==='S'){
       for(let k=0;k<6;k++){
-        const h=.07+k*.075,z=pz-.36+k*.14;
+        const h=.07+k*.075,z=pz+.36-k*.14;
         add('steps',px,h/2,z,.88,h,.16);
-        add('tint',px,h+.003,z-.058,.84,.006,.025,0,0xd0c49a);
+        add('tint',px,h+.003,z+.058,.84,.006,.025,0,0xd0c49a);
       }
       for(const side of [-1,1]){
-        add('metal',px+side*.46,.4,pz-.22,.035,.8,.035);
-        add('metal',px+side*.46,.68,pz+.04,.035,.035,.82);
+        add('metal',px+side*.46,.4,pz+.22,.035,.8,.035);
+        add('metal',px+side*.46,.68,pz-.04,.035,.035,.82);
       }
-      add('metal',px,.89,pz+.39,.98,.06,.06);
+      add('metal',px,.89,pz-.39,.98,.06,.06);
       if(ward){
         const label=f?'DOWN / F1':'UP / F2',key='stair:'+label;
         if(!o.signs.has(key))o.signs.set(key,new THREE.MeshLambertMaterial({map:o.tex(plaque(label)),emissive:0x19231e}));
         const sign=new THREE.Mesh(o.geo.plane,o.signs.get(key));
-        sign.position.set(px,.76,pz+.47);sign.rotation.y=Math.PI;sign.scale.set(.72,.135,1);o.world.add(sign);
+        sign.position.set(px,.76,pz-.47);sign.rotation.y=0;sign.scale.set(.72,.135,1);o.world.add(sign);
       }
     }
     if(c==='0'&&(x*3+y*7)%17===0){
