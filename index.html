@@ -119,6 +119,34 @@ body:not(.deployed) #settingsOpen{visibility:hidden}
   .arenaActions{margin-top:8px}
   .menuFrame img{aspect-ratio:1.75}
 }
+/* Campaign case-board */
+#storyBoard{display:grid;grid-template-columns:minmax(170px,.72fr) minmax(0,1.28fr);gap:clamp(16px,3vw,34px);align-items:stretch;margin:0 0 18px;padding:clamp(16px,2.4vw,25px);border:1px solid #ffffff24;background:#141914;}
+.storyLead{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
+.storyEyebrow{margin:0;color:var(--menu-accent);font:600 10px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+#storyBoard h2{margin:5px 0 0;color:var(--menu-ink);font:700 clamp(20px,2.7vw,30px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+#storyLeadText{max-width:38ch;margin:0;color:var(--menu-muted);font-size:13px;line-height:1.55}
+#storyCaseNo{color:#8f998e;font:11px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.07em}
+.storyActs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:stretch;gap:7px;min-width:0}
+#overlay .storyAct{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:7px 9px;min-width:0;min-height:110px;padding:11px 10px;text-align:left;background:#191e19;border-color:#ffffff20;color:var(--menu-muted)}
+.storyActNo{font:11px/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#a6b398}
+.storyActCopy{min-width:0}
+.storyAct strong{display:block;color:var(--menu-ink);font-size:12px;line-height:1.35}
+.storyAct small{display:block;margin-top:5px;color:var(--menu-muted);font-size:11px;line-height:1.45;letter-spacing:0;text-transform:none}
+#overlay .storyAct[aria-current="step"]{background:#242820;border-color:#a6b398;color:var(--menu-ink);box-shadow:inset 0 2px #a6b398}
+#overlay .storyAct:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:735px) and (min-height:461px),(max-width:560px){
+  #storyBoard{grid-template-columns:1fr;gap:14px}
+  .storyLead{gap:7px}
+  .storyActs{grid-template-columns:1fr}
+  #overlay .storyAct{min-height:0;grid-template-columns:34px minmax(0,1fr);padding:9px 10px}
+}
+@media(max-height:460px) and (min-width:561px){
+  #storyBoard{grid-template-columns:minmax(140px,.7fr) minmax(0,1.3fr);gap:12px;margin-bottom:10px;padding:10px 12px}
+  #overlay .storyAct{min-height:78px;padding:7px}
+  .storyAct small{margin-top:2px;font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){#storyBoard{animation:boardIn .28s ease-out both}@keyframes boardIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
+
 </style></head><body><canvas id="game"></canvas><div id="hud"><div id="top" hidden><div id="place"></div><div id="objective" aria-live="polite"></div></div><div id="cross" data-style="dot" aria-hidden="true">·</div><div id="comms"><div id="notice" role="status"></div><div id="hint"></div></div><div id="bottom"><div><div class="label">Status</div><div id="health">100 <small>HEALTH</small></div><div id="bar"><i></i></div><div id="light" class="label" style="margin-top:10px"></div></div><div style="text-align:right"><div class="label">Weapon</div><div id="gunName"></div><div id="ammo"><span id="rounds"></span> <small id="reserve"></small></div></div></div></div><div id="touch"><div id="swipe" aria-label="Swipe to look"></div><div class="pad" id="pad"><div id="knob"></div></div><div class="tb" id="fire" aria-label="Single shot">FIRE</div><div class="tb" id="use" aria-label="Interact">USE</div><div class="tb" id="rel" aria-label="Reload">↻</div><div class="tb" id="flash" aria-label="Flashlight">☼</div><div class="tb" id="run" aria-label="Sprint">»</div></div><button class="tb" id="pause" aria-label="Pause">Ⅱ</button><div id="arenaHud" hidden></div><div id="camStatus" aria-hidden="true"></div><div id="fps">— FPS</div><button id="settingsOpen" aria-label="Settings">⚙</button><div id="rotateNotice" role="status" aria-live="polite"><div><strong>LANDSCAPE RECOMMENDED</strong><button id="rotateFullscreen" type="button">ROTATE / FULLSCREEN</button><button id="rotateDismiss" type="button" class="secondary" aria-label="Dismiss landscape suggestion">DISMISS</button><span id="rotateMessage" aria-live="polite"></span></div></div><div id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><h2 id="settingsTitle">SETTINGS</h2><label>Graphics <select id="quality"><option value="low">LOW</option><option value="medium">MEDIUM</option><option value="high">HIGH</option><option value="ultra" selected>ULTRA</option></select></label><label><input id="bodycam" type="checkbox" checked> Body camera (BODYCAM)</label><label><input id="reducedMotion" type="checkbox"> Reduce camera motion</label><label>Gunshot volume <input id="shotVolume" type="range" min="0" max="1" step="0.05" value="0.72"></label><label>Sensitivity <input id="sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"></label><label><input id="showFps" type="checkbox" checked> Show FPS</label><label>Crosshair style <select id="crosshairStyle"><option value="dot">Dot</option><option value="cross">Cross</option><option value="ring">Ring</option><option value="off">Off</option></select></label><label>Crosshair color <select id="crosshairColor"><option value="#eaf2dc">Pale green</option><option value="#ffffff">White</option><option value="#ffcf5a">Amber</option><option value="#ff6666">Red</option><option value="#75d9ff">Cyan</option></select></label><label>Crosshair size <input id="crosshairSize" type="range" min="8" max="36" step="2" value="18"></label><button id="layout">MOVE BUTTONS</button><button id="defaults">RESET LAYOUT</button><button id="fullscreenSettings" type="button">ENTER FULLSCREEN</button><button id="settingsClose">DONE</button></div><button id="layoutDone">SAVE LAYOUT</button><div id="reader" hidden><section role="dialog" aria-modal="true" aria-labelledby="readerTitle"><div class="file">RECOVERED EVIDENCE · <span id="readerCount"></span></div><h2 id="readerTitle"></h2><p id="readerText"></p><button id="readerClose">RETURN TO THE WARD</button></section></div>
 <main id="overlay" aria-label="Game menu">
   <div id="armoryShell">
@@ -141,6 +169,18 @@ body:not(.deployed) #settingsOpen{visibility:hidden}
         <figcaption>Campaign footage</figcaption>
       </figure>
     </div>
+    <section id="storyBoard" aria-labelledby="storyBoardTitle" aria-live="polite">
+      <div class="storyLead">
+        <div><p class="storyEyebrow">Recovered case file · 23:40</p><h2 id="storyBoardTitle">The ward went quiet.</h2></div>
+        <p id="storyLeadText">The first response team entered through Admissions. Their last radio check came from the southeast stairwell.</p>
+        <div id="storyCaseNo">CASE AW-23 / ACT 01</div>
+      </div>
+      <div class="storyActs" role="group" aria-label="Campaign story acts">
+        <button class="storyAct" type="button" data-story-act="0" aria-current="step"><span class="storyActNo">01</span><span class="storyActCopy"><strong>Admissions</strong><small>Find the intake log. The bed count does not match.</small></span></button>
+        <button class="storyAct" type="button" data-story-act="1"><span class="storyActNo">02</span><span class="storyActCopy"><strong>Quarantine</strong><small>Cross the archive wing. The treatment was never a cure.</small></span></button>
+        <button class="storyAct" type="button" data-story-act="2"><span class="storyActNo">03</span><span class="storyActCopy"><strong>Night Protocol</strong><small>Recover the evacuation order, then reach the entrance.</small></span></button>
+      </div>
+    </section>
     <div class="menuTools">
       <details id="armory">
         <summary>Arsenal <span>Equipped: <strong id="pickName">AK</strong></span></summary>
@@ -503,9 +543,17 @@ function openMenu(){document.body.classList.remove('deployed');syncCampaignActio
 function end(win){playing=false;keys={};moveAxis={x:0,y:0};lookAxis={x:0,y:0};ui('overlay').style.display='flex';ui('statusLine').textContent=win?'EVIDENCE RECOVERED / '+stages[stage].name.toUpperCase()+' / THE TRUTH GETS OUT':'SIGNAL LOST / LEVEL CAN BE RETRIED';if(win)ui('stagePick').value=String(Math.min(stage+1,stages.length-1));openMenu()}
 function begin(){reading=false;ui('reader').hidden=true;menuActive=false;document.body.classList.add('deployed');ui('top').hidden=mode!=='campaign';msgTimer=0;hudText('notice','');ambient=8;updateHud();arenaHud();selected=currentGun().id;armoryChosen=false;updateArmory();lastYaw=player.a;roll=0;keys={};moveAxis={x:0,y:0};lookAxis={x:0,y:0};mouseLookX=innerWidth*.5;mouseLookY=innerHeight*.5;mouseLookActive=false;if(!audio){try{audio=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}audio?.resume();playing=true;ui('overlay').style.display='none';last=performance.now();requestAnimationFrame(loop)}
 function loop(t){if(!playing)return;let elapsed=(t-last)/1000,dt=Math.min(.05,elapsed);last=t;fpsFrames++;fpsTime+=elapsed;if(fpsTime>=.6){ui('fps').textContent=Math.round(fpsFrames/fpsTime)+' FPS';fpsFrames=0;fpsTime=0}if(!editing&&!reading&&dt>0)update(dt);if(!reading)render();if(playing)requestAnimationFrame(loop)}
+const storyActCopy=[
+  {title:'The ward went quiet.',text:'The first response team entered through Admissions. Their last radio check came from the southeast stairwell.',case:'CASE AW-23 / ACT 01'},
+  {title:'A treatment without a cure.',text:'Dr. Vale hid the truth in the Archive Wing. The recorder says the patients obeyed, until the bell started ringing.',case:'CASE AW-23 / ACT 02'},
+  {title:'The order was to erase it.',text:'Security holds the evacuation order. Recover the record, then return to the northwest entrance with proof.',case:'CASE AW-23 / ACT 03'}
+];
+function storyBoardView(index=Number(ui('stagePick').value)||0){const act=storyActCopy[index]||storyActCopy[0];ui('storyBoardTitle').textContent=act.title;ui('storyLeadText').textContent=act.text;ui('storyCaseNo').textContent=act.case;for(const b of ui('storyBoard').querySelectorAll('[data-story-act]')){const i=Number(b.dataset.storyAct);b.setAttribute('aria-current',i===index?'step':'false');b.disabled=i>account.unlocked}}
+for(const b of ui('storyBoard').querySelectorAll('[data-story-act]'))b.onclick=()=>{const index=Number(b.dataset.storyAct);if(index>account.unlocked)return;ui('stagePick').value=String(index);storyBoardView(index)};
+ui('stagePick').addEventListener('change',()=>storyBoardView());
 ui('start').onclick=()=>{stage=Number(ui('stagePick').value)||0;ui('statusLine').textContent='';reset();begin()};ui('continue').onclick=()=>{if(!load()||won||player.hp<=0){stage=Number(ui('stagePick').value)||0;reset()}else if(armoryChosen)equip(selected);begin()};ui('arenaBtn').onclick=()=>{newMatch();ui('statusLine').textContent='';begin()};ui('resumeArena').onclick=()=>{if(mode==='arena'&&match&&!match.done){if(armoryChosen)equip(selected);begin()}};
 for(let [i,w] of stages.entries()){let o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+' / '+w.name;ui('stagePick').appendChild(o)}
-function profileView(){let lv=level(),amount=lv*lv*120-account.xp,txt='LV. '+lv+'  ·  '+account.xp+' XP  ·  '+account.coins+' ◈'+(account.vip?'  ·  VIP':'');ui('profileStrip').textContent='Level '+lv+' · '+account.xp+' XP · '+account.coins+' credits'+(account.vip?' · VIP':'');ui('profileStrip').title='To next level: '+amount+' XP';ui('shopWallet').textContent=txt;for(let [i,o] of Array.from(ui('stagePick').children).entries())o.disabled=i>account.unlocked}
+function profileView(){let lv=level(),amount=lv*lv*120-account.xp,txt='LV. '+lv+'  ·  '+account.xp+' XP  ·  '+account.coins+' ◈'+(account.vip?'  ·  VIP':'');ui('profileStrip').textContent='Level '+lv+' · '+account.xp+' XP · '+account.coins+' credits'+(account.vip?' · VIP':'');ui('profileStrip').title='To next level: '+amount+' XP';ui('shopWallet').textContent=txt;for(let [i,o] of Array.from(ui('stagePick').children).entries())o.disabled=i>account.unlocked;storyBoardView() }
 function shopView(){profileView();let grid=ui('shopGrid');grid.replaceChildren();for(let p of products){let a=document.createElement('article'),name=document.createElement('strong'),d=document.createElement('small'),b=document.createElement('button'),own=p.id==='vip'?account.vip:account.owned[p.id],active=p.skin&&account.skins[p.skin]===p.id;name.textContent=p.name;d.textContent=p.desc;b.textContent=own?(p.skin?(active?'REMOVE':'EQUIP'):'UNLOCKED'):(p.price+' ◈ · BUY');b.disabled=!!(own&&!p.skin);b.onclick=()=>{let msg;if(own&&p.skin){account.skins[p.skin]=active?'':p.id;bank();msg=active?'Default finish.':'Skin equipped.'}else msg=buy(p.id);ui('shopMsg').textContent=msg;shopView();updateArmory()};a.appendChild(name);a.appendChild(d);a.appendChild(b);grid.appendChild(a)}}
 ui('shopOpen').onclick=()=>{ui('overlay').inert=true;ui('shop').hidden=false;ui('shopMsg').textContent='';shopView();ui('shopClose').focus()};ui('shopClose').onclick=()=>{ui('shop').hidden=true;ui('overlay').inert=false;updateArmory();menuDraw(0);ui('shopOpen').focus()};ui('promoForm').onsubmit=e=>{e.preventDefault();ui('shopMsg').textContent=redeem(ui('promoInput').value);ui('promoInput').value='';shopView();updateArmory()};
 const fullElement=()=>document.fullscreenElement||document.webkitFullscreenElement;function fullLabel(){let active=!!fullElement();ui('fullBtn').textContent=active?'Exit fullscreen':'Fullscreen';if(ui('fullscreenSettings'))ui('fullscreenSettings').textContent=active?'EXIT FULLSCREEN':'ENTER FULLSCREEN'}async function toggleFullscreen(){try{if(fullElement()){let leave=document.exitFullscreen||document.webkitExitFullscreen;if(!leave)throw Error();await leave.call(document)}else{let root=document.documentElement,enter=root.requestFullscreen||root.webkitRequestFullscreen;if(!enter)throw Error();await enter.call(root)}fullLabel();return true}catch(e){let message='Fullscreen is unavailable here. Try opening the game in a browser tab.';ui('statusLine').textContent=message;if(ui('rotateMessage'))ui('rotateMessage').textContent=message;return false}}ui('fullBtn').onclick=toggleFullscreen;if(ui('fullscreenSettings'))ui('fullscreenSettings').onclick=toggleFullscreen;document.addEventListener('fullscreenchange',fullLabel);document.addEventListener('webkitfullscreenchange',fullLabel);profileView();
