@@ -9,7 +9,7 @@ A single-file, offline-playable first-person horror shooter that runs in any mod
 **No install, no build, no server.** Open `index.html` in a browser — desktop or phone.
 
 - Desktop: `WASD` move · drag or `←` `→` look · `Space` fire · `R` reload · `E` interact · `F` flashlight · `Shift` sprint · `Esc` pause/resume (or close Settings)
-- Phone: left on-screen stick to move, drag anywhere to look, fire/reload/light buttons bottom-right. Landscape is recommended; portrait play remains available.
+- Phone: left on-screen stick to move, drag anywhere to look, fire/reload/light buttons bottom-right. Landscape is recommended but optional; dismiss the prompt to keep playing in portrait. Enter or exit fullscreen from Settings or the menu.
 
 The whole game — engine, artwork, audio and the three.js runtime — lives inside one 773 KB HTML file with no external requests. It works from a `file://` URL, so it can be dropped on a phone and played with no network at all.
 
