@@ -11,7 +11,16 @@ A single-file, offline-playable first-person horror shooter that runs in any mod
 - Desktop: `WASD` move · move the mouse or use `←` `→` to look (no click needed) · `Space` fire · `R` reload · `E` interact · `F` flashlight · `Shift` sprint · `Esc` pause/resume (or close Settings)
 - Phone: left on-screen stick to move, drag anywhere to look, fire/reload/light buttons bottom-right. Landscape is recommended but optional; dismiss the prompt to keep playing in portrait. Enter or exit fullscreen from Settings or the menu.
 
-The whole game — engine, artwork, audio and the three.js runtime — lives inside one 773 KB HTML file with no external requests. It works from a `file://` URL, so it can be dropped on a phone and played with no network at all.
+The whole game — engine, artwork, audio and the three.js runtime — lives inside one self-contained HTML file with no external requests. It works from a `file://` URL, so it can be dropped on a phone and played with no network at all.
+
+## Side missions
+
+Open **Side missions** under Start level. Both runs are available immediately. Follow the HUD bearing and distance to the next objective (or the stairs), then press `E` or tap **USE** at the amber console. An activated console turns green.
+
+- **Blackout** — Restore the relays in Ward 02 (F1) and Sterile Prep (F2), then reach the northwest entrance within 60 seconds. Earn 200 XP and 150 credits.
+- **Last Broadcast** — Activate the Security Room radio on F1. Stay within 3 m for 30 seconds while three waves of infected approach. Leaving range pauses transmission without losing progress. Earn 175 XP and 125 credits.
+
+Pause and resume a mission in the same session. Reloading the page or starting another run ends it. Rewards go to your profile, where your best completion time for each mission is kept. Missions never touch your campaign checkpoint.
 
 ## What's in it
 
