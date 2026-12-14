@@ -29,7 +29,8 @@ Pause and resume a mission in the same session. Reloading the page or starting a
 - **Arsenal of 14 weapons** — 11 base models (assault rifles, shotgun, revolvers, SMG, pistols, marksman rifles) plus 3 VIP models bought with ◈ credits. Each has its own capacity, reload time, power and handling.
 - **Progression** — XP levels, credits, weapon purchases and four weapon skins persisted in `localStorage`.
 - **Infected AI** — hits are resolved per body zone: a headshot drops one outright, a neck hit starts a bleed-out, and shooting a leg puts it on the floor crawling. Deaths hand off to a physics ragdoll, and headshots throw flesh gibs.
-- **Movement & physics** — a smooth stair climb (half-storey camera rise with footstep tones and a brief blink between floors) replaces the old teleport; acceleration and braking use separate curves with wall-hit damping; each shot kicks the view with recoil that recovers; ejected casings tumble, bounce and settle; opening doors thumps the body camera and visibly swings in the canvas renderer.
+- **Stairs & navigation** — Face the southeast stairs and press `E` or tap **USE**. Follow the handrails up to the Archive Wing or back down to Admissions. Both landings have level signs. The HUD arrow points toward the next turn, with the remaining route distance in metres. Reduce Motion replaces the climb with a short fade.
+- **Movement & physics** — Acceleration and braking use separate curves with wall-hit damping. Each shot kicks the view with recoil that recovers. Ejected casings tumble, bounce and settle. Opening doors thumps the body camera and visibly swings the door in the canvas renderer.
 - **Body-cam presentation** — rolling handheld camera, scanlines, timestamp overlay and a working torch.
 - **Settings** — quality presets, bodycam toggle, reduce-motion toggle (on by default when the system asks for reduced motion), mouse sensitivity, gunshot volume, FPS readout and movable touch controls.
 
