@@ -8,7 +8,7 @@ A single-file, offline-playable first-person horror shooter that runs in any mod
 
 **No install, no build, no server.** Open `index.html` in a browser — desktop or phone.
 
-- Desktop: `WASD` move · move the mouse or use `←` `→` to look (no click needed) · `Space` fire · `R` reload · `E` interact · `F` flashlight · `Shift` sprint · `Esc` pause/resume (or close Settings)
+- Desktop: `WASD` move · move the mouse or use `←` `→` to look (no click needed) · `Space` fire · `R` reload · `E` interact · `F` flashlight · `Shift` sprint · `Ctrl` crouch · `Esc` pause/resume (or close Settings)
 - Phone: left on-screen stick to move, drag anywhere to look, fire/reload/light buttons bottom-right. Landscape is recommended but optional; dismiss the prompt to keep playing in portrait. Enter or exit fullscreen from Settings or the menu.
 
 The whole game — engine, artwork, audio and the three.js runtime — lives inside one self-contained HTML file with no external requests. It works from a `file://` URL, so it can be dropped on a phone and played with no network at all.
@@ -28,11 +28,12 @@ Pause and resume a mission in the same session. Reloading the page or starting a
 - **Arena 3 × 3** — offline wave survival: first to 12 points or three minutes.
 - **Arsenal of 14 weapons** — 11 base models (assault rifles, shotgun, revolvers, SMG, pistols, marksman rifles) plus 3 VIP models bought with ◈ credits. Each has its own capacity, reload time, power and handling.
 - **Progression** — XP levels, credits, weapon purchases and four weapon skins persisted in `localStorage`.
-- **Infected AI** — hits are resolved per body zone: a headshot drops one outright, a neck hit starts a bleed-out, and shooting a leg puts it on the floor crawling. Deaths hand off to a physics ragdoll, and headshots throw flesh gibs.
-- **Stairs & navigation** — Face the southeast stairs and press `E` or tap **USE**. Follow the handrails up to the Archive Wing or back down to Admissions. Both landings have level signs. The HUD arrow points toward the next turn, with the remaining route distance in metres. Reduce Motion replaces the climb with a short fade.
-- **Movement & physics** — Acceleration and braking use separate curves with wall-hit damping. Each shot kicks the view with recoil that recovers. Ejected casings tumble, bounce and settle. Opening doors thumps the body camera and visibly swings the door in the canvas renderer.
+- **Infected AI** — patrols the corridors while unaware, converges on gunshots and the last place they saw you, then chases when alerted. Hits are resolved per body zone: a headshot drops one outright, a neck hit starts a bleed-out, and shooting a leg puts it on the floor crawling. Deaths hand off to a physics ragdoll, and headshots throw flesh gibs.
+- **Stairs & navigation** — Face the southeast stairs and press `E` or tap **USE**. Follow the handrails up to the Archive Wing or back down to Admissions. Both landings have level signs. The HUD arrow points toward the next turn, with the remaining route distance in metres. A compass strip under the floor name shows your heading. Reduce Motion replaces the climb with a short fade.
+- **Movement & physics** — Acceleration and braking use separate curves with wall-hit damping. Hold `Ctrl` to crouch: the camera drops, movement slows, footsteps soften and weapon sway tightens. Each shot kicks the view with recoil that recovers. Ejected casings tumble, bounce and settle. Opening doors thumps the body camera and visibly swings the door in the canvas renderer.
+- **Audio & feedback** — a low room-tone ambience bed shifts with floor and mode, footsteps are tuned to the surface underfoot, and a heartbeat rises when health is low. A red arc around the crosshair points toward whatever just hurt you.
 - **Body-cam presentation** — rolling handheld camera, scanlines, timestamp overlay and a working torch.
-- **Settings** — quality presets, bodycam toggle, reduce-motion toggle (on by default when the system asks for reduced motion), mouse sensitivity, gunshot volume, FPS readout and movable touch controls.
+- **Settings** — quality presets, bodycam toggle, room ambience toggle, reduce-motion toggle (on by default when the system asks for reduced motion), mouse sensitivity, gunshot volume, FPS readout, movable touch controls and a reset-progress button.
 
 ![Menu and arsenal](assets/menu.png)
 
